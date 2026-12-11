@@ -14,7 +14,7 @@
 <body>
 <header class="app-header">
   <div>
-    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 136</span></div>
+    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 137</span></div>
     <p id="headerMonth"></p>
   </div>
   <button id="installBtn" class="secondary hidden">Installieren</button>
@@ -162,6 +162,11 @@
           </div>
         </div>
       </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h2>Zukunftsplanung</h2><button type="button" id="dashFutureOpenV137">Details</button></div>
+      <div id="dashFutureV137"></div>
     </article>
 
     <div class="grid two">
@@ -647,6 +652,6 @@
   if ('caches' in window) caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
 })();
 </script>
-<script src="./app.js?v=136"></script>
+<script src="./app.js?v=137"></script>
 </body>
 </html>
