@@ -14,7 +14,7 @@
 <body>
 <header class="app-header">
   <div>
-    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 132</span></div>
+    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 133</span></div>
     <p id="headerMonth"></p>
   </div>
   <button id="installBtn" class="secondary hidden">Installieren</button>
@@ -31,6 +31,7 @@
   <button class="tab" data-page="goals">Sparziele</button>
   <button class="tab" data-page="simulation">Simulation</button>
   <button class="tab" data-page="statisticsV118">Entwicklung</button>
+  <button class="tab" data-page="futureV133">Zukunftsplanung</button>
   <button class="tab" data-page="backup">Backup</button>
 </nav>
 
@@ -619,6 +620,7 @@
     </div>
   </article></section>
 
+<section id="futureV133" class="page"><h2>Zukunftsplanung</h2><div id="futureHostV133"></div></section>
 </main>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
@@ -645,6 +647,6 @@
   if ('caches' in window) caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
 })();
 </script>
-<script src="./app.js?v=132"></script>
+<script src="./app.js?v=133"></script>
 </body>
 </html>
