@@ -14,7 +14,7 @@
 <body>
 <header class="app-header">
   <div>
-    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 137</span></div>
+    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 138</span></div>
     <p id="headerMonth"></p>
   </div>
   <button id="installBtn" class="secondary hidden">Installieren</button>
@@ -583,7 +583,7 @@
   <article class="panel">
     <h2>Passives Einkommen</h2><p class="muted">Für die Tageszins-Ziele zählt ausschließlich das Trade-Republic-Tagesgeldkonto.</p>
     <div class="stats-grid">
-      <div class="stat"><span>Zinsen aktueller Monat</span><strong data-global-interest-month id="passiveInterestMonth">–</strong></div>
+      <div class="stat"><span>Zinsen pro Monat (Hochrechnung)</span><strong data-global-interest-month id="passiveInterestMonth">–</strong></div>
       <div class="stat"><span>Dividende aktueller Monat</span><strong data-global-dividend-month id="passiveDividendMonth">–</strong></div>
       <div class="stat"><span>Gesamt pro Tag</span><strong id="passiveTotalDay">–</strong></div>
       <div class="stat"><span>Gesamt pro Monat</span><strong id="passiveTabMonth">–</strong></div>
@@ -605,14 +605,14 @@
     <div id="passiveForecastBody" class="list"></div>
   </article>
 
-  <article class="panel"><div class="panel-head"><h2>Zinsziele</h2><span class="muted">bezogen auf das Trade-Republic-Tagesgeldkonto</span></div><div class="table-wrap"><table><thead><tr>
+  <article class="panel"><div class="panel-head"><h2>Zinsziele</h2><span class="muted" id="interestGoalRateV138">bezogen auf das Trade-Republic-Tagesgeldkonto</span></div><div class="table-wrap"><table><thead><tr>
           <th>Ziel</th>
           <th>Fortschritt</th>
           <th>Prognose</th>
           <th>Tatsächlich erreicht</th>
           <th>Zielkapital</th>
           <th>Noch fehlend</th>
-        </tr></thead><tbody id="interestGoalsBody"></tbody></table></div></article>
+        </tr></thead><tbody id="interestGoalsBody"></tbody></table></div><p class="muted">Erreichungsdaten: ältere gespeicherte Monatswerte oder der Tag, an dem die App die Zielerreichung erstmals feststellt.</p></article>
 
   <article class="panel">
     <h2>Langfristige Prognose</h2>
@@ -652,6 +652,6 @@
   if ('caches' in window) caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
 })();
 </script>
-<script src="./app.js?v=137"></script>
+<script src="./app.js?v=138"></script>
 </body>
 </html>
