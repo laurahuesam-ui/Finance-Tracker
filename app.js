@@ -1,5 +1,5 @@
 "use strict";
-const APP_VERSION = 138;
+const APP_VERSION = 140;
 const TR_RATE_V138 = 2.75;
 const TR_RATE_FROM_V138 = "2026-12-23";
 const STORAGE_KEY="finanzenPwaV49Clean";
@@ -253,6 +253,20 @@ function recordCentCrossingsV138(){
   const state=ensureProgressStateV59();
   const map=state.centReachedV138||(state.centReachedV138={});
   const cash=trCashV51(), rate=trInterestRateV101()/100;
+  // V139: User confirmed 24–26 ct were first reached in December before
+  // 23 December. Correct the synthetic V138 date once, not future crossings.
+  if(!state.centDatesCorrectedV139 && currentMonth()>="2026-12"){
+    for(const cent of [24,25,26]){
+      const key=String(cent),old=map[key];
+      const reached=rate>0&&cash*rate/365+1e-9>=cent/100;
+      if(reached && (!old || (old.active && old.date==="2026-12-23"))){
+        const historical=historicalCentMonthV138(cent);
+        map[key]={...old,active:true,month:historical&&historical<"2026-12"?historical:"2026-12"};
+        delete map[key].date;
+      }
+    }
+    state.centDatesCorrectedV139=true;
+  }
   for(let cent=17;cent<=30;cent++){
     const key=String(cent),old=map[key];
     const reached=rate>0&&cash*rate/365+1e-9>=cent/100;
@@ -288,8 +302,10 @@ function renderInterestGoalsV51(){
   const a=$("interestGoalsBody");
   if(a)a.innerHTML=goals.map(([cent,t])=>{
     const reached=reachedInterestCentV105(cent);
-    const achieved=!!reached;
-    const reachedText=reached?(reached.date?formatReachedDateV110(reached.date):monthLabel(reached.month)):achieved?"Erreicht · genaues Datum nicht erfasst":"Noch nicht erreicht";
+    // V140: All cent goals display month/year, even if an exact day is
+    // stored. Keep the existing achievement records and forecasts intact.
+    const reachedMonth=reached?.month||reached?.date?.slice(0,7);
+    const reachedText=reached?(reachedMonth?monthLabel(reachedMonth):"Erreicht"):"Noch nicht erreicht";
     const pctDone=t>0?Math.min(100,cash/t*100):0;
     return `<tr><td>${cent} Cent/Tag</td><td><div class="progress"><div class="progress-bar" style="width:${pctDone.toFixed(2)}%"></div></div><small>${pct(pctDone)}</small></td><td>${esc(interestGoalForecastTextV105(cent,t,cash,reached))}</td><td>${esc(reachedText)}</td><td>${fmt(t)}</td><td>${fmt(Math.max(0,t-cash))}</td></tr>`;
   }).join("");
@@ -2946,7 +2962,7 @@ recordCentCrossingsV138();
 try{
   const raw=JSON.parse(localStorage.getItem(STORAGE_KEY));
   if(raw){
-    raw.progressTrackingV59={...(raw.progressTrackingV59||{}),centReachedV138:clone(data.progressTrackingV59.centReachedV138)};
+    raw.progressTrackingV59={...(raw.progressTrackingV59||{}),centReachedV138:clone(data.progressTrackingV59.centReachedV138),centDatesCorrectedV139:data.progressTrackingV59.centDatesCorrectedV139};
     localStorage.setItem(STORAGE_KEY,JSON.stringify(raw));
   }
 }catch(e){console.warn("Zinsziele",e);}

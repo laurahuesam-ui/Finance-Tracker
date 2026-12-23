@@ -14,7 +14,7 @@
 <body>
 <header class="app-header">
   <div>
-    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 138</span></div>
+    <div class="title-row"><h1>Finanzen</h1><span class="version-badge">Version 140</span></div>
     <p id="headerMonth"></p>
   </div>
   <button id="installBtn" class="secondary hidden">Installieren</button>
@@ -612,7 +612,7 @@
           <th>Tatsächlich erreicht</th>
           <th>Zielkapital</th>
           <th>Noch fehlend</th>
-        </tr></thead><tbody id="interestGoalsBody"></tbody></table></div><p class="muted">Erreichungsdaten: ältere gespeicherte Monatswerte oder der Tag, an dem die App die Zielerreichung erstmals feststellt.</p></article>
+        </tr></thead><tbody id="interestGoalsBody"></tbody></table></div><p class="muted">Erreichung: Monat und Jahr der gespeicherten bzw. erstmals festgestellten Zielerreichung.</p></article>
 
   <article class="panel">
     <h2>Langfristige Prognose</h2>
@@ -652,6 +652,6 @@
   if ('caches' in window) caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
 })();
 </script>
-<script src="./app.js?v=138"></script>
+<script src="./app.js?v=140"></script>
 </body>
 </html>
